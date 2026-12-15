@@ -1,0 +1,15 @@
+services:
+  db:
+    build: ./db
+
+  words:
+    build: ./words
+    depends_on:
+      - db
+
+  web:
+    build: ./web
+    ports:
+      - "8080:80"
+    depends_on:
+      - words
